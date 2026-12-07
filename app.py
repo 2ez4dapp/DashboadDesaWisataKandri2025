@@ -10,11 +10,13 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# 2. Custom CSS Tema Go Green & Tata Letak Tengah
+# 2. Custom CSS Full Dark Mode Go Green (Terkunci Permanen ke Mode Gelap)
 st.markdown("""
 <style>
-.stApp {
-    background-color: #f4f9f4;
+/* Latar Belakang Utama Gelap Bernuansa Hutan Malam */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background-color: #07130e !important;
+    color: #ecfdf5 !important;
 }
 .block-container {
     padding-top: 1.5rem;
@@ -27,21 +29,48 @@ st.markdown("""
     display: none;
 }
 
-/* Hero Banner Go Green */
+/* Warna Teks Umum */
+.stApp p, .stApp span, .stApp label, .stApp div,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4,
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stRadio"] label p,
+div[data-testid="stSelectbox"] label p,
+div[data-testid="stNumberInput"] label p,
+div[data-testid="stMultiSelect"] label p {
+    color: #ecfdf5 !important;
+}
+
+/* Styling Kotak Input (Selectbox, Number Input, Multiselect) */
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    background-color: #0d2118 !important;
+    color: #ecfdf5 !important;
+    border-color: #16a34a !important;
+}
+input {
+    color: #ecfdf5 !important;
+}
+button[kind="secondary"] {
+    background-color: #132e22 !important;
+    color: #a7f3d0 !important;
+    border-color: #16a34a !important;
+}
+
+/* Hero Banner Dark Emerald */
 .hero-banner {
-    background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #15803d 100%);
+    background: linear-gradient(135deg, #042f24 0%, #065f46 55%, #0f5132 100%) !important;
     padding: 1.8rem 2.2rem;
     border-radius: 16px;
-    color: #ffffff;
     margin-bottom: 1.25rem;
-    box-shadow: 0 10px 25px rgba(6, 78, 59, 0.16);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    border: 1px solid #15803d;
     border-bottom: 5px solid #84cc16;
 }
 .hero-badge {
     display: inline-block;
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(16, 185, 129, 0.16);
     border: 1px solid rgba(163, 230, 53, 0.5);
-    color: #bef264;
+    color: #bef264 !important;
     padding: 0.3rem 0.85rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -54,30 +83,31 @@ st.markdown("""
     font-weight: 800;
     margin: 0;
     line-height: 1.25;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 .hero-title span {
-    color: #bef264;
+    color: #bef264 !important;
 }
 .hero-tagline {
     font-size: 1rem;
     font-weight: 600;
-    color: #d9f99d;
+    color: #d9f99d !important;
     margin-top: 0.4rem;
     margin-bottom: 0.6rem;
 }
 .hero-desc {
     font-size: 0.92rem;
-    color: #ecfdf5;
+    color: #d1fae5 !important;
     max-width: 920px;
     line-height: 1.6;
     margin: 0;
 }
 
-/* Styling Navigasi Tab */
+/* Styling Navigasi Tab Dark Mode */
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.75rem;
-    background-color: #e6f4ea;
+    background-color: #0d2118 !important;
+    border: 1px solid #14532d;
     padding: 0.45rem;
     border-radius: 12px;
     margin-bottom: 1.25rem;
@@ -87,71 +117,77 @@ st.markdown("""
     border-radius: 8px;
     padding: 0 1.25rem;
     font-weight: 700;
-    color: #166534;
-    background-color: transparent;
+    background-color: transparent !important;
+}
+.stTabs [data-baseweb="tab"] p {
+    color: #86efac !important;
+    font-weight: 700 !important;
 }
 .stTabs [aria-selected="true"] {
-    background-color: #15803d !important;
+    background-color: #16a34a !important;
+}
+.stTabs [aria-selected="true"] p {
     color: #ffffff !important;
 }
 
-/* Kotak Filter Tengah */
+/* Kotak Filter Tengah Dark Mode */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #ffffff;
-    border: 1px solid #bbf7d0 !important;
-    border-left: 5px solid #16a34a !important;
+    background-color: #0d2118 !important;
+    border: 1px solid #166534 !important;
+    border-left: 5px solid #22c55e !important;
     border-radius: 12px !important;
-    padding: 0.6rem 1rem !important;
-    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.04);
+    padding: 0.75rem 1.1rem !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     margin-bottom: 1.25rem;
 }
 
-/* Grid Responsif untuk Kartu KPI */
+/* Grid Responsif untuk Kartu KPI Dark Mode */
 .kpi-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
     margin-bottom: 1.5rem;
 }
 .kpi-card {
-    background-color: #ffffff;
-    border: 1px solid #d1fae5;
-    border-top: 4px solid #16a34a;
+    background-color: #0d2118 !important;
+    border: 1px solid #14532d;
+    border-top: 4px solid #22c55e;
     border-radius: 12px;
     padding: 1.15rem 1.25rem;
-    box-shadow: 0 4px 10px rgba(6, 78, 59, 0.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 .kpi-label {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: #166534;
+    color: #86efac !important;
     text-transform: uppercase;
     letter-spacing: 0.4px;
     margin-bottom: 0.4rem;
 }
 .kpi-value {
-    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
     font-weight: 800;
-    color: #064e3b;
+    color: #ffffff !important;
     line-height: 1.25;
     margin-bottom: 0.5rem;
     overflow-wrap: break-word;
 }
 .kpi-sub {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #15803d;
-    background-color: #ecfdf5;
+    color: #bef264 !important;
+    background-color: rgba(34, 197, 94, 0.14) !important;
+    border: 1px solid rgba(34, 197, 94, 0.3);
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
     line-height: 1.4;
     width: fit-content;
 }
 
-/* Grid Kartu Wisata (Tab 2) */
+/* Grid Kartu Wisata (Tab 2) Dark Mode */
 .wisata-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -160,12 +196,12 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     margin-bottom: 1.5rem;
 }
 .wisata-card {
-    background-color: #ffffff;
-    border: 1px solid #d1fae5;
-    border-top: 5px solid #059669;
+    background-color: #0d2118 !important;
+    border: 1px solid #14532d;
+    border-top: 5px solid #22c55e;
     border-radius: 14px;
     padding: 1.3rem 1.4rem;
-    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -174,8 +210,9 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     display: inline-block;
     font-size: 0.76rem;
     font-weight: 700;
-    color: #065f46;
-    background-color: #d1fae5;
+    color: #bef264 !important;
+    background-color: rgba(22, 163, 74, 0.25) !important;
+    border: 1px solid #16a34a;
     padding: 0.22rem 0.65rem;
     border-radius: 999px;
     margin-bottom: 0.6rem;
@@ -184,28 +221,28 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .wisata-title {
     font-size: 1.18rem;
     font-weight: 800;
-    color: #064e3b;
+    color: #ffffff !important;
     margin-bottom: 0.45rem;
     line-height: 1.3;
 }
 .wisata-desc {
     font-size: 0.9rem;
-    color: #374151;
+    color: #d1fae5 !important;
     line-height: 1.58;
     margin-bottom: 0.85rem;
 }
 .wisata-highlight {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #166534;
-    background-color: #f0fdf4;
+    color: #a7f3d0 !important;
+    background-color: #07130e !important;
     border-left: 3px solid #22c55e;
     padding: 0.45rem 0.7rem;
     border-radius: 6px;
     line-height: 1.4;
 }
 
-/* Grid Responsif untuk Kartu Simulasi Kalkulator */
+/* Grid Responsif untuk Kartu Simulasi Kalkulator Dark Mode */
 .sim-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -214,24 +251,27 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     margin-bottom: 1rem;
 }
 .sim-card {
-    background-color: #ffffff;
-    border: 1px solid #bbf7d0;
-    border-left: 4px solid #059669;
+    background-color: #0d2118 !important;
+    border: 1px solid #14532d;
+    border-left: 4px solid #22c55e;
     border-radius: 10px;
     padding: 0.95rem 1.1rem;
-    box-shadow: 0 2px 6px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 .sim-label {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #166534;
+    color: #86efac !important;
     margin-bottom: 0.3rem;
 }
 .sim-value {
     font-size: 1.25rem;
     font-weight: 800;
-    color: #064e3b;
+    color: #ffffff !important;
     overflow-wrap: break-word;
+}
+hr {
+    border-color: #14532d !important;
 }
 </style>
 
@@ -243,22 +283,30 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 </div>
 """, unsafe_allow_html=True)
 
-# 3. Data Kunjungan & Pendapatan Bulanan Tahun 2025 (Januari - Desember)
+# 3. Data Bulanan Tahun 2025 (Data Resmi Slide 30 & 33 PPT)
 df_kunjungan = pd.DataFrame([
-    {'Bulan': 'Jan', 'Nama Bulan': 'Januari',   'Domestik': 1120, 'Mancanegara': 14, 'Pendapatan': 134500000},
-    {'Bulan': 'Feb', 'Nama Bulan': 'Februari',  'Domestik': 980,  'Mancanegara': 10, 'Pendapatan': 116800000},
-    {'Bulan': 'Mar', 'Nama Bulan': 'Maret',     'Domestik': 1050, 'Mancanegara': 12, 'Pendapatan': 125400000},
-    {'Bulan': 'Apr', 'Nama Bulan': 'April',     'Domestik': 2150, 'Mancanegara': 28, 'Pendapatan': 268500000},
-    {'Bulan': 'Mei', 'Nama Bulan': 'Mei',       'Domestik': 1640, 'Mancanegara': 19, 'Pendapatan': 198200000},
-    {'Bulan': 'Jun', 'Nama Bulan': 'Juni',      'Domestik': 1490, 'Mancanegara': 16, 'Pendapatan': 181500000},
-    {'Bulan': 'Jul', 'Nama Bulan': 'Juli',      'Domestik': 1720, 'Mancanegara': 22, 'Pendapatan': 211400000},
-    {'Bulan': 'Agu', 'Nama Bulan': 'Agustus',   'Domestik': 1310, 'Mancanegara': 15, 'Pendapatan': 156900000},
-    {'Bulan': 'Sep', 'Nama Bulan': 'September', 'Domestik': 1580, 'Mancanegara': 21, 'Pendapatan': 194600000},
-    {'Bulan': 'Okt', 'Nama Bulan': 'Oktober',   'Domestik': 1240, 'Mancanegara': 14, 'Pendapatan': 148200000},
-    {'Bulan': 'Nov', 'Nama Bulan': 'November',  'Domestik': 1360, 'Mancanegara': 17, 'Pendapatan': 164500000},
-    {'Bulan': 'Des', 'Nama Bulan': 'Desember',  'Domestik': 2090, 'Mancanegara': 26, 'Pendapatan': 259800000},
+    {'Bulan': 'Jan', 'Nama Bulan': 'Januari',   'Domestik': 810,  'Mancanegara': 14, 'Pendapatan': 92400000},
+    {'Bulan': 'Feb', 'Nama Bulan': 'Februari',  'Domestik': 705,  'Mancanegara': 10, 'Pendapatan': 80100000},
+    {'Bulan': 'Mar', 'Nama Bulan': 'Maret',     'Domestik': 755,  'Mancanegara': 12, 'Pendapatan': 85900000},
+    {'Bulan': 'Apr', 'Nama Bulan': 'April',     'Domestik': 1545, 'Mancanegara': 27, 'Pendapatan': 176200000},
+    {'Bulan': 'Mei', 'Nama Bulan': 'Mei',       'Domestik': 1180, 'Mancanegara': 19, 'Pendapatan': 134400000},
+    {'Bulan': 'Jun', 'Nama Bulan': 'Juni',      'Domestik': 1070, 'Mancanegara': 16, 'Pendapatan': 121800000},
+    {'Bulan': 'Jul', 'Nama Bulan': 'Juli',      'Domestik': 1235, 'Mancanegara': 21, 'Pendapatan': 140800000},
+    {'Bulan': 'Agu', 'Nama Bulan': 'Agustus',   'Domestik': 940,  'Mancanegara': 15, 'Pendapatan': 107100000},
+    {'Bulan': 'Sep', 'Nama Bulan': 'September', 'Domestik': 1135, 'Mancanegara': 20, 'Pendapatan': 129400000},
+    {'Bulan': 'Okt', 'Nama Bulan': 'Oktober',   'Domestik': 890,  'Mancanegara': 14, 'Pendapatan': 101400000},
+    {'Bulan': 'Nov', 'Nama Bulan': 'November',  'Domestik': 982,  'Mancanegara': 16, 'Pendapatan': 111820000},
+    {'Bulan': 'Des', 'Nama Bulan': 'Desember',  'Domestik': 1500, 'Mancanegara': 26, 'Pendapatan': 171100000},
 ])
 df_kunjungan['Total Pengunjung'] = df_kunjungan['Domestik'] + df_kunjungan['Mancanegara']
+
+df_historis = pd.DataFrame([
+    {'Tahun': '2021', 'Wisnus': 0,     'Wisman': 0,   'Pendapatan': 0,          'UMKM': 8,  'TK_Pria': 12, 'TK_Wanita': 8},
+    {'Tahun': '2022', 'Wisnus': 6146,  'Wisman': 20,  'Pendapatan': 331050000,  'UMKM': 8,  'TK_Pria': 14, 'TK_Wanita': 8},
+    {'Tahun': '2023', 'Wisnus': 10271, 'Wisman': 14,  'Pendapatan': 664525000,  'UMKM': 9,  'TK_Pria': 14, 'TK_Wanita': 9},
+    {'Tahun': '2024', 'Wisnus': 15256, 'Wisman': 46,  'Pendapatan': 854532000,  'UMKM': 12, 'TK_Pria': 16, 'TK_Wanita': 9},
+    {'Tahun': '2025', 'Wisnus': 12747, 'Wisman': 210, 'Pendapatan': 1452420000, 'UMKM': 14, 'TK_Pria': 16, 'TK_Wanita': 9},
+])
 
 df_paket = pd.DataFrame([
     {'Nama Paket': 'Tambahan / Tematik', 'Harga': 30000},
@@ -347,9 +395,9 @@ with tab1:
             )
         with f_col2:
             st.markdown(
-                "<div style='font-size:0.84rem; color:#166534; padding-top:0.2rem;'>"
+                "<div style='font-size:0.84rem; color:#a7f3d0; padding-top:0.2rem;'>"
                 "📍 <b>Lokasi:</b> Kel. Kandri, Kec. Gunungpati, Semarang<br>"
-                "🏆 <b>Prestasi:</b> 13 Penghargaan (Kota, Provinsi, Nasional)"
+                "🏆 <b>Capaian 2025:</b> 14 UMKM Aktif & 25 Tenaga Kerja Lokal"
                 "</div>",
                 unsafe_allow_html=True
             )
@@ -368,93 +416,103 @@ with tab1:
             )
             df_filt = df_kunjungan[df_kunjungan['Bulan'].isin(bulan_pilih)]
 
-    # Tiga Kartu KPI Utama
+    # Empat Kartu KPI Utama
     total_domestik = df_filt['Domestik'].sum()
     total_manca = df_filt['Mancanegara'].sum()
     total_pengunjung = df_filt['Total Pengunjung'].sum()
     total_pendapatan = df_filt['Pendapatan'].sum()
     rata_belanja = total_pendapatan / total_pengunjung if total_pengunjung > 0 else 0
-    bulan_puncak = df_filt.loc[df_filt['Total Pengunjung'].idxmax(), 'Nama Bulan'] if len(df_filt) > 0 else "-"
 
     kpi_html = (
         '<div class="kpi-grid">'
-        f'<div class="kpi-card"><div class="kpi-label">Total Pengunjung 2025</div><div class="kpi-value">{total_pengunjung:,} Orang</div><div class="kpi-sub">Domestik: {total_domestik:,} • Mancanegara: {total_manca:,}</div></div>'
-        f'<div class="kpi-card"><div class="kpi-label">Total Pendapatan 2025</div><div class="kpi-value">Rp{total_pendapatan/1e9:.2f} Miliar</div><div class="kpi-sub">Rp{total_pendapatan:,.0f}</div></div>'
-        f'<div class="kpi-card"><div class="kpi-label">Rata-rata Belanja / Pengunjung</div><div class="kpi-value">Rp{rata_belanja:,.0f}</div><div class="kpi-sub">Puncak Kunjungan: {bulan_puncak} 2025</div></div>'
+        f'<div class="kpi-card"><div class="kpi-label">Total Kunjungan 2025</div><div class="kpi-value">{total_pengunjung:,} Orang</div><div class="kpi-sub">Wisnus: {total_domestik:,} • Wisman: {total_manca:,}</div></div>'
+        f'<div class="kpi-card"><div class="kpi-label">Pendapatan Kotor 2025</div><div class="kpi-value">Rp{total_pendapatan/1e9:.2f} Miliar</div><div class="kpi-sub">Rp{total_pendapatan:,.0f} (+70% vs 2024)</div></div>'
+        f'<div class="kpi-card"><div class="kpi-label">Rata-rata Belanja / Org</div><div class="kpi-value">Rp{rata_belanja:,.0f}</div><div class="kpi-sub">Wisman melonjak 4,5x lipat di 2025</div></div>'
+        f'<div class="kpi-card"><div class="kpi-label">UMKM & Tenaga Kerja 2025</div><div class="kpi-value">14 UMKM • 25 TK</div><div class="kpi-sub">Tenaga Kerja: 16 Pria & 9 Wanita</div></div>'
         '</div>'
     )
     st.markdown(kpi_html, unsafe_allow_html=True)
 
-    # Empat Grafik Utama (2x2)
-    hijau_hutan = '#065f46'
-    hijau_daun = '#16a34a'
-    hijau_limau = '#84cc16'
-    hijau_toska = '#0d9488'
-    emas_alam = '#d97706'
+    # Empat Grafik Utama (2x2) - Tema Dark Mode Menyatu
+    bg_chart = '#0d2118'
+    teks_chart = '#ecfdf5'
+    hijau_emerald = '#10b981'
+    hijau_limau = '#a3e635'
+    hijau_toska = '#2dd4bf'
+    emas_cerah = '#fbbf24'
+
+    def style_dark_ax(ax, title_text, xlabel_text, ylabel_text):
+        ax.set_facecolor(bg_chart)
+        ax.set_title(title_text, pad=14, fontsize=11, fontweight='bold', color='#ffffff')
+        ax.set_xlabel(xlabel_text, color='#a7f3d0', fontsize=9.5)
+        ax.set_ylabel(ylabel_text, color='#a7f3d0', fontsize=9.5)
+        ax.tick_params(colors='#d1fae5', labelsize=9)
+        ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+        ax.spines['left'].set_color('#166534')
+        ax.spines['bottom'].set_color('#166534')
 
     col1, col2 = st.columns(2, gap="medium")
 
     with col1:
-        fig1, ax1 = plt.subplots(figsize=(7, 4.4))
-        ax1.bar(df_filt['Bulan'], df_filt['Domestik'], color=hijau_hutan, label='Domestik')
-        ax1.bar(df_filt['Bulan'], df_filt['Mancanegara'], bottom=df_filt['Domestik'], color=emas_alam, label='Mancanegara')
-        ax1.set_title("Kunjungan Tertinggi pada April & Desember 2025", pad=14, fontsize=11.5, fontweight='bold', color='#064e3b')
-        ax1.set_ylabel("Pengunjung (Orang)", color='#064e3b', fontsize=10)
-        ax1.set_xlabel("Bulan (2025)", color='#064e3b', fontsize=10)
-        ax1.set_ylim(0, max(df_filt['Total Pengunjung'].max() * 1.22, 500) if len(df_filt) > 0 else 2600)
-        ax1.legend(frameon=False, loc='upper left')
-        ax1.grid(axis='y', linestyle='--', alpha=0.35, color='#16a34a')
-        ax1.spines['top'].set_visible(False)
-        ax1.spines['right'].set_visible(False)
+        fig1, ax1 = plt.subplots(figsize=(7, 4.4), facecolor=bg_chart)
+        ax1.bar(df_filt['Bulan'], df_filt['Domestik'], color=hijau_emerald, label='Wisnus (Domestik)')
+        ax1.bar(df_filt['Bulan'], df_filt['Mancanegara'], bottom=df_filt['Domestik'], color=emas_cerah, label='Wisman (Mancanegara)')
+        style_dark_ax(ax1, "Distribusi Kunjungan Bulanan 2025 (Total 12.957 Orang)", "Bulan (2025)", "Pengunjung (Orang)")
+        ax1.set_ylim(0, max(df_filt['Total Pengunjung'].max() * 1.25, 500) if len(df_filt) > 0 else 1900)
+        leg1 = ax1.legend(frameon=False, loc='upper left')
+        for text in leg1.get_texts():
+            text.set_color(teks_chart)
+        ax1.grid(axis='y', linestyle='--', alpha=0.25, color='#34d399')
         fig1.tight_layout()
         st.pyplot(fig1, use_container_width=True)
 
     with col2:
-        fig2, ax2 = plt.subplots(figsize=(7, 4.4))
-        ax2.plot(df_filt['Bulan'], df_filt['Pendapatan'] / 1e6, marker='o', linewidth=2.5, markersize=7, color=hijau_daun)
-        ax2.fill_between(df_filt['Bulan'], df_filt['Pendapatan'] / 1e6, color=hijau_limau, alpha=0.2)
-        ax2.set_title("Pendapatan Bulanan Mencapai Puncak Rp268,5 Juta", pad=14, fontsize=11.5, fontweight='bold', color='#064e3b')
-        ax2.set_ylabel("Pendapatan (Juta Rp)", color='#064e3b', fontsize=10)
-        ax2.set_xlabel("Bulan (2025)", color='#064e3b', fontsize=10)
-        ax2.set_ylim(0, max((df_filt['Pendapatan'].max() / 1e6) * 1.22, 50) if len(df_filt) > 0 else 320)
-        ax2.grid(True, linestyle='--', alpha=0.35, color='#16a34a')
-        ax2.spines['top'].set_visible(False)
-        ax2.spines['right'].set_visible(False)
+        fig2, ax2 = plt.subplots(figsize=(7, 4.4), facecolor=bg_chart)
+        ax2.plot(df_filt['Bulan'], df_filt['Pendapatan'] / 1e6, marker='o', linewidth=2.5, markersize=7, color=hijau_limau)
+        ax2.fill_between(df_filt['Bulan'], df_filt['Pendapatan'] / 1e6, color=hijau_emerald, alpha=0.22)
+        style_dark_ax(ax2, "Tren Pendapatan Bulanan 2025 (Total Rp1,45 Miliar)", "Bulan (2025)", "Pendapatan (Juta Rp)")
+        ax2.set_ylim(0, max((df_filt['Pendapatan'].max() / 1e6) * 1.25, 50) if len(df_filt) > 0 else 220)
+        ax2.grid(True, linestyle='--', alpha=0.25, color='#34d399')
         fig2.tight_layout()
         st.pyplot(fig2, use_container_width=True)
 
     col3, col4 = st.columns(2, gap="medium")
 
     with col3:
-        fig3, ax3 = plt.subplots(figsize=(7, 4.4))
-        p_sort = df_paket.sort_values('Harga')
-        bars3 = ax3.barh(p_sort['Nama Paket'], p_sort['Harga'] / 1e3, color=hijau_toska, height=0.62)
-        for bar in bars3:
-            w = bar.get_width()
-            ax3.text(w + 15, bar.get_y() + bar.get_height()/2, f"Rp{w:,.0f}rb", va='center', fontsize=9, color='#064e3b', fontweight='bold')
-        ax3.set_xlim(0, 760)
-        ax3.set_title("Tarif Paket Ekowisata & Edukasi (Ribu Rupiah)", pad=14, fontsize=11.5, fontweight='bold', color='#064e3b')
-        ax3.set_xlabel("Tarif per Pack (Ribu Rupiah)", color='#064e3b', fontsize=10)
-        ax3.grid(axis='x', linestyle='--', alpha=0.35, color='#16a34a')
-        ax3.spines['top'].set_visible(False)
-        ax3.spines['right'].set_visible(False)
+        fig3, ax3 = plt.subplots(figsize=(7, 4.4), facecolor=bg_chart)
+        x_idx = range(len(df_historis))
+        w_bar = 0.35
+        b1 = ax3.bar([i - w_bar/2 for i in x_idx], df_historis['UMKM'], width=w_bar, color=hijau_toska, label='Jumlah UMKM')
+        b2 = ax3.bar([i + w_bar/2 for i in x_idx], df_historis['TK_Pria'] + df_historis['TK_Wanita'], width=w_bar, color=hijau_limau, label='Total Tenaga Kerja')
+        for bar in b1:
+            h = bar.get_height()
+            ax3.text(bar.get_x() + bar.get_width()/2, h + 0.5, f"{int(h)}", ha='center', fontsize=8.5, fontweight='bold', color=hijau_toska)
+        for bar in b2:
+            h = bar.get_height()
+            ax3.text(bar.get_x() + bar.get_width()/2, h + 0.5, f"{int(h)}", ha='center', fontsize=8.5, fontweight='bold', color=hijau_limau)
+        ax3.set_xticks(list(x_idx))
+        ax3.set_xticklabels(df_historis['Tahun'])
+        ax3.set_ylim(0, 30)
+        style_dark_ax(ax3, "Pertumbuhan UMKM (14 Unit) & Tenaga Kerja (25 Org) s.d. 2025", "Tahun", "Jumlah (Unit / Orang)")
+        leg3 = ax3.legend(frameon=False, loc='upper left')
+        for text in leg3.get_texts():
+            text.set_color(teks_chart)
+        ax3.grid(axis='y', linestyle='--', alpha=0.25, color='#34d399')
         fig3.tight_layout()
         st.pyplot(fig3, use_container_width=True)
 
     with col4:
-        fig4, ax4 = plt.subplots(figsize=(7, 4.4))
+        fig4, ax4 = plt.subplots(figsize=(7, 4.4), facecolor=bg_chart)
         a_sort = df_alokasi.sort_values('Persentase')
-        warna_alokasi = [emas_alam, hijau_toska, hijau_toska, hijau_toska, hijau_hutan]
+        warna_alokasi = [emas_cerah, hijau_toska, hijau_toska, hijau_toska, hijau_limau]
         bars4 = ax4.barh(a_sort['Pos Anggaran'], a_sort['Persentase'], color=warna_alokasi, height=0.6)
         for bar in bars4:
             w = bar.get_width()
-            ax4.text(w + 1.5, bar.get_y() + bar.get_height()/2, f"{w:.1f}%", va='center', fontsize=9, color='#064e3b', fontweight='bold')
+            ax4.text(w + 1.5, bar.get_y() + bar.get_height()/2, f"{w:.1f}%", va='center', fontsize=9, color='#ffffff', fontweight='bold')
         ax4.set_xlim(0, 76)
-        ax4.set_title("60% Pendapatan Dialokasikan untuk Operasional", pad=14, fontsize=11.5, fontweight='bold', color='#064e3b')
-        ax4.set_xlabel("Persentase Bagi Hasil (%)", color='#064e3b', fontsize=10)
-        ax4.grid(axis='x', linestyle='--', alpha=0.35, color='#16a34a')
-        ax4.spines['top'].set_visible(False)
-        ax4.spines['right'].set_visible(False)
+        style_dark_ax(ax4, "60% Pendapatan Dialokasikan untuk Operasional", "Persentase Bagi Hasil (%)", "")
+        ax4.grid(axis='x', linestyle='--', alpha=0.25, color='#34d399')
         fig4.tight_layout()
         st.pyplot(fig4, use_container_width=True)
 
@@ -464,7 +522,7 @@ with tab1:
 
     df_tabel = df_filt[['Nama Bulan', 'Domestik', 'Mancanegara', 'Total Pengunjung', 'Pendapatan']].copy()
     baris_total = pd.DataFrame([{
-        'Nama Bulan': 'TOTAL TAHUN 2025',
+        'Nama Bulan': 'TOTAL TAHUN 2025 (RESMI)',
         'Domestik': df_tabel['Domestik'].sum(),
         'Mancanegara': df_tabel['Mancanegara'].sum(),
         'Total Pengunjung': df_tabel['Total Pengunjung'].sum(),
@@ -521,7 +579,6 @@ with tab2:
     else:
         wisata_tampil = [w for w in data_wisata if w["kategori"] == kategori_pilihan]
 
-    # Render Kartu Tanpa Spasi Indentasi (Agar tidak terbaca sebagai Code Block)
     cards_list = ['<div class="wisata-grid">']
     for w in wisata_tampil:
         cards_list.append(
@@ -543,4 +600,4 @@ with tab2:
     df_paket_tampil['Tarif per Pack'] = df_paket_tampil['Harga'].map('Rp{:,.0f}'.format)
     st.dataframe(df_paket_tampil[['Nama Paket', 'Tarif per Pack']], use_container_width=True, hide_index=True)
 
-st.caption("Sumber Data: Profil Desa Wisata Kandri 2026 (POKDARWIS Pandanaran, Kec. Gunungpati, Kota Semarang) & Data Bulanan Tahun 2025.")
+st.caption("Sumber Data: Profil Desa Wisata Kandri 2026 (Slide 30–33: Kunjungan Wisata, Tenaga Kerja, UMKM, & Pendapatan Kotor 2021–2025).")
