@@ -273,6 +273,31 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 hr {
     border-color: #14532d !important;
 }
+
+/* Watermark & Footer Developed by Kelompok 1 */
+.watermark-floating {
+    position: fixed;
+    bottom: 16px;
+    right: 20px;
+    background-color: rgba(13, 33, 24, 0.92);
+    color: #bef264 !important;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid #22c55e;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    pointer-events: none;
+}
+.footer-kelompok1 {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #14532d;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #86efac !important;
+}
 </style>
 
 <div class="hero-banner">
@@ -601,3 +626,16 @@ with tab2:
     st.dataframe(df_paket_tampil[['Nama Paket', 'Tarif per Pack']], use_container_width=True, hide_index=True)
 
 st.caption("Sumber Data: Profil Desa Wisata Kandri 2026 (Slide 30–33: Kunjungan Wisata, Tenaga Kerja, UMKM, & Pendapatan Kotor 2021–2025).")
+
+# ==============================================================================
+# WATERMARK & FOOTER DEVELOPED BY KELOMPOK 1 (TEMA DARK MODE GO GREEN)
+# ==============================================================================
+st.markdown("""
+<div class="watermark-floating">
+    🌿 Developed by Kelompok 1
+</div>
+
+<div class="footer-kelompok1">
+    Developed by <b style="color: #bef264;">Kelompok 1</b> • Dashboard Ekowisata Desa Wisata Kandri 2025
+</div>
+""", unsafe_allow_html=True)
