@@ -298,31 +298,6 @@ hr {
     font-size: 0.85rem;
     color: #86efac !important;
 }
-.contact-wa-box {
-    margin-top: 1.25rem;
-    padding: 1.1rem 1.4rem;
-    background-color: #0d2118;
-    border: 1px solid #166534;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-.wa-btn {
-    display: inline-block;
-    margin-top: 0.55rem;
-    background-color: #16a34a;
-    color: #ffffff !important;
-    text-decoration: none !important;
-    font-weight: 700;
-    font-size: 0.9rem;
-    padding: 0.5rem 1.2rem;
-    border-radius: 999px;
-    border: 1px solid #4ade80;
-    transition: background-color 0.2s ease;
-}
-.wa-btn:hover {
-    background-color: #15803d;
-}
 </style>
 
 <div class="hero-banner">
@@ -653,21 +628,9 @@ with tab2:
 st.caption("Sumber Data: Profil Desa Wisata Kandri 2026 (Slide 30–33: Kunjungan Wisata, Tenaga Kerja, UMKM, & Pendapatan Kotor 2021–2025).")
 
 # ==============================================================================
-# CONTACT ME WHATSAPP & WATERMARK DEVELOPED BY KELOMPOK 1
+# WATERMARK & FOOTER DEVELOPED BY KELOMPOK 1
 # ==============================================================================
 st.markdown("""
-<div class="contact-wa-box">
-    <div style="font-size: 0.95rem; font-weight: 700; color: #ecfdf5;">
-        📞 Butuh Informasi Lebih Lanjut atau Reservasi Paket Wisata?
-    </div>
-    <div style="font-size: 0.85rem; color: #a7f3d0; margin-top: 0.2rem;">
-        Contact Person: <b>Nathanael Kevin</b> (+62 882-2757-6849)
-    </div>
-    <a class="wa-btn" href="https://wa.me/6288227576849?text=Halo%20Nathanael%20Kevin,%20saya%20ingin%20bertanya%20mengenai%20Desa%20Wisata%20Kandri." target="_blank">
-        💬 Hubungi via WhatsApp
-    </a>
-</div>
-
 <div class="watermark-floating">
     🌿 Developed by Kelompok 1
 </div>
